@@ -40,7 +40,11 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.pathname.startsWith('/vat') ||
     request.nextUrl.pathname.startsWith('/payroll') ||
     request.nextUrl.pathname.startsWith('/documents') ||
-    request.nextUrl.pathname.startsWith('/ask');
+    request.nextUrl.pathname.startsWith('/ask') ||
+    request.nextUrl.pathname.startsWith('/customers') ||
+    request.nextUrl.pathname.startsWith('/inventory') ||
+    request.nextUrl.pathname.startsWith('/invoices') ||
+    request.nextUrl.pathname.startsWith('/bookings');
 
   if (!user && isDashboardPage) {
     const url = request.nextUrl.clone();
@@ -52,6 +56,23 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
     return NextResponse.redirect(url);
+  }
+
+  // Role-based access control for API routes
+  if (user && request.nextUrl.pathname.startsWith('/api/v1/')) {
+    const { data: profile } = await supabase
+      .from('users')
+      .select('role')
+      .eq('id', user.id)
+      .single();
+
+    const isAdminOnly =
+      (request.nextUrl.pathname.startsWith('/api/v1/products') && request.method === 'POST') ||
+      (request.nextUrl.pathname.startsWith('/api/v1/resources') && request.method === 'POST');
+
+    if (isAdminOnly && profile?.role !== 'owner' && profile?.role !== 'accountant') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
   }
 
   return supabaseResponse;

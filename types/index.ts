@@ -262,6 +262,75 @@ export interface AccountBreakdown {
   amount: number;
 }
 
+export interface Customer {
+  id: string;
+  company_id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  created_at: string;
+}
+
+export interface Product {
+  id: string;
+  company_id: string;
+  name: string;
+  description: string | null;
+  sku: string | null;
+  unit_price: number;
+  qty_on_hand: number;
+  created_at: string;
+}
+
+export interface Invoice {
+  id: string;
+  company_id: string;
+  customer_id: string;
+  invoice_number: string;
+  date: string;
+  due_date: string | null;
+  status: 'draft' | 'sent' | 'paid' | 'void';
+  total_amount: number;
+  tax_amount: number;
+  created_at: string;
+  customer?: Customer;
+  items?: InvoiceItem[];
+}
+
+export interface InvoiceItem {
+  id: string;
+  invoice_id: string;
+  product_id: string;
+  quantity: number;
+  unit_price: number;
+  tax_rate: number;
+  tax_amount: number;
+  total_amount: number;
+  product?: Product;
+}
+
+export interface Resource {
+  id: string;
+  company_id: string;
+  name: string;
+  description: string | null;
+  created_at: string;
+}
+
+export interface Booking {
+  id: string;
+  company_id: string;
+  customer_id: string;
+  resource_id: string;
+  start_time: string;
+  end_time: string;
+  status: 'confirmed' | 'cancelled';
+  created_at: string;
+  customer?: Customer;
+  resource?: Resource;
+}
+
 // API response types
 export interface PaginatedResponse<T> {
   data: T[];

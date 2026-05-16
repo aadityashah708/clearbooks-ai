@@ -13,12 +13,20 @@ import {
   MessageCircle,
   LogOut,
   Settings,
+  Package,
+  Calendar,
+  Contact,
+  FileCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
+  { href: '/invoices', label: 'Invoices', icon: FileCheck },
+  { href: '/inventory', label: 'Inventory', icon: Package },
+  { href: '/customers', label: 'CRM / Customers', icon: Contact },
+  { href: '/bookings', label: 'Bookings', icon: Calendar },
   { href: '/documents', label: 'Documents', icon: FileText },
   { href: '/reports', label: 'Reports', icon: BarChart3 },
   { href: '/vat', label: 'VAT Returns', icon: Receipt },
